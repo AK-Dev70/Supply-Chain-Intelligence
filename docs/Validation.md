@@ -8,7 +8,8 @@
 | Power BI source | 132 project and report definitions passed JSON schema checks. All 13 table snapshots decoded. Explicit fields resolved and all 117 visual boxes fit within the nine canvases. |
 | Browser | Chromium at 1440 and 390 pixels. Nine views, eight CSV downloads, filters and slider boundaries passed at both widths. |
 | Documents | Twelve editable slides with notes, slide PDF and eight-page analytical report. Screenshots in assets come from the browser. |
-| Pending environment checks | Power BI Desktop refresh, Power Query and DAX execution, chart rendering, Windows launcher, optional connector refresh, PBIX export and GitHub-hosted workflows. |
+| GitHub | [Project checks](https://github.com/AK-Dev70/Supply-Chain-Intelligence/actions/runs/49141631446) and [Pages deployment](https://github.com/AK-Dev70/Supply-Chain-Intelligence/actions/runs/49141404456) passed. The live HTML matched the tested file byte for byte. Chromium passed all nine pages and eight downloads on the public URL at both widths. |
+| Pending environment checks | Power BI Desktop refresh, Power Query and DAX execution, chart rendering, Windows launcher, optional connector refresh and PBIX export. |
 
 The GitHub archive also passed a clean rebuild using freshly downloaded CSVs. The regenerated model, MySQL setup script and web dashboard matched the local bundle byte for byte.
 

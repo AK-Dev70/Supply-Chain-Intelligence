@@ -6,11 +6,11 @@
 
 Only **29.02%** of orders arrived on time and in full, even though customers received **96.59%** of the units they ordered. This project investigates that gap and tests how a dispatch team could prioritize a limited number of daily reviews.
 
-[Interactive dashboard file](site/index.html) · [Executive slides](report/Executive_Review.pptx) · [Slides as PDF](report/Executive_Review.pdf) · [Analytical report](report/Supply_Chain_Analysis.pdf) · [Power BI setup](docs/PowerBI.md)
+**[Open the live dashboard](https://ak-dev70.github.io/Supply-Chain-Intelligence/)** · [Executive slides](report/Executive_Review.pptx) · [Slides as PDF](report/Executive_Review.pdf) · [Analytical report](report/Supply_Chain_Analysis.pdf) · [Power BI setup](docs/PowerBI.md)
 
-![Web dashboard showing delivery performance across three cities](assets/overview.png)
+[![Web dashboard showing delivery performance across three cities](assets/overview.png)](https://ak-dev70.github.io/Supply-Chain-Intelligence/)
 
-*Web dashboard preview. Download the project and open the HTML file locally. GitHub’s file view displays the source.*
+*Select the preview to explore the interactive web dashboard. For offline use, open `site/index.html` from a downloaded copy of the project.*
 
 ## Findings
 
