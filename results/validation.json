@@ -1,0 +1,78 @@
+{
+  "kpis": {
+    "orders": 31729,
+    "lines": 57096,
+    "ot": 0.5903117022282455,
+    "if": 0.5278136720350468,
+    "otif": 0.29020769642913424,
+    "lifr": 0.6596083788706739,
+    "vofr": 0.9659059222446581,
+    "target": 0.6591428571428571,
+    "weighted_target": 0.6510202023385547,
+    "short_units": 457779,
+    "failure": {
+      "Short only": 9522,
+      "Passed": 9208,
+      "Late only": 7539,
+      "Both": 5460
+    }
+  },
+  "model": {
+    "baseline": {
+      "auc": 0.687430753954359,
+      "brier": 0.20342418209296498
+    },
+    "risk": {
+      "auc": 0.7868717675584629,
+      "brier": 0.1831094850396876
+    },
+    "train_orders": 25433,
+    "test_orders": 5100,
+    "late_orders": 2097,
+    "intercept": -1.7093594370521952,
+    "days": 30,
+    "boosting": {
+      "auc": 0.805672,
+      "avg_precision": 0.692297,
+      "brier": 0.169244,
+      "hits20": 451,
+      "hits100": 1761
+    }
+  },
+  "checks": {
+    "complete input": true,
+    "primary keys": true,
+    "customer coverage": true,
+    "product coverage": true,
+    "placement calendar": true,
+    "quantity bounds": true,
+    "date order": true,
+    "targets in percent": true,
+    "line timeliness": true,
+    "line fill": true,
+    "line OTIF": true,
+    "common order fields": true,
+    "order rollup": true,
+    "accounts coverage": true,
+    "daily coverage": true,
+    "allocation bounds": true,
+    "units accounted for": true,
+    "order outcomes partition": true,
+    "join preserves orders": true,
+    "training outcomes available": true,
+    "unseen orders": true,
+    "training closed 6": true,
+    "training closed 7": true,
+    "training closed 8": true,
+    "independent August scores": true,
+    "queue ranking": true
+  },
+  "source_sha256": {
+    "dim_customers.csv": "c6819b7f48b3df3f6ad03e6adab6da0bcd06c8cac2d8c90bba6f038c9d598b42",
+    "dim_date.csv": "1aaae6c5d604616c91ed3690d0a34faf59aec48a20a172b1cdc25ad2eaa35ae7",
+    "dim_products.csv": "48a8615aa15dd1556f17facf606da958945a007e41cf03422cee816a9d06a1d5",
+    "dim_targets_orders.csv": "d8c9a1077f4242c8a8cb94633381f7b421a1a39f2696f7544bb2eec37de5a0db",
+    "fact_order_lines.csv": "91cde2a7d0baa7acfdb04c5b42b8c4f93f180240214894b200a8361831fa47b3",
+    "fact_orders_aggregate.csv": "559edb30172ff114eeec587aec874743a22d48a4f8419051e5ddb167c4abe0ec"
+  }
+}

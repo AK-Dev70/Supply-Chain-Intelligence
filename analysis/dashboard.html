@@ -1,0 +1,1193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AtliQ Mart · Supply Chain Intelligence</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f2f5f7;
+        color: #152f45;
+        font:
+          15px/1.5 "Segoe UI",
+          Arial,
+          sans-serif;
+        font-variant-numeric: tabular-nums;
+      }
+      aside {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 216px;
+        background: #102b41;
+        color: white;
+        padding: 34px 20px;
+        display: flex;
+        flex-direction: column;
+        overflow: auto;
+      }
+      header {
+        padding: 0 12px;
+        font-size: 23px;
+        font-weight: 700;
+        letter-spacing: -0.6px;
+      }
+      header b {
+        color: #6ee1c4;
+      }
+      small,
+      .cap,
+      footer {
+        font-size: 12px;
+        letter-spacing: 1.4px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+      header small {
+        display: block;
+        color: #a4c4d6;
+        font-size: 10px;
+        margin-top: 2px;
+      }
+      nav {
+        margin: 43px 0;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      button,
+      select {
+        background: white;
+        border: 1px solid #ccdae0;
+        border-radius: 7px;
+        padding: 9px 14px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      button:hover,
+      select:hover {
+        border-color: #007b71;
+      }
+      nav button {
+        color: #c4d4e2;
+        display: block;
+        text-align: left;
+        width: 100%;
+        background: none;
+        border: 0;
+        padding: 13px 12px;
+        margin: 3px 0;
+      }
+      nav button:hover {
+        background: #23455d;
+      }
+      nav span {
+        font-size: 11px;
+        color: #82a8c1;
+        margin-right: 13px;
+      }
+      nav [aria-current="true"] {
+        background: #16655f;
+        color: white;
+      }
+      nav [aria-current="true"] span {
+        color: #8eebd1;
+      }
+      footer {
+        margin: auto 12px 0;
+        color: #a4c4d6;
+        font-size: 10px;
+      }
+      main {
+        margin-left: 216px;
+        padding: 32px clamp(20px, 3vw, 56px);
+        max-width: 1710px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(29px, 3vw, 42px);
+        letter-spacing: -1.2px;
+        line-height: 1.22;
+        margin: 7px 0 8px;
+      }
+      h2 {
+        font-size: 18px;
+        letter-spacing: -0.3px;
+        margin-bottom: 3px;
+      }
+      h3 {
+        font-size: 15px;
+      }
+      p,
+      label,
+      .sub {
+        color: #526a7c;
+      }
+      p {
+        font-size: 14px;
+      }
+      .cap {
+        color: #00776e;
+      }
+      .top,
+      .line,
+      .tools,
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .tools,
+      .controls {
+        justify-content: start;
+      }
+      .top {
+        margin-bottom: 22px;
+      }
+      .controls {
+        margin: 0 0 18px;
+      }
+      .controls:empty {
+        display: none;
+      }
+      label {
+        font-size: 13px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      input {
+        accent-color: #087d72;
+        max-width: 145px;
+      }
+      output {
+        min-width: 45px;
+      }
+      section {
+        background: white;
+        border: 1px solid #dae4e8;
+        border-radius: 12px;
+        padding: 22px 24px;
+        min-width: 0;
+        margin-bottom: 18px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        padding: 0;
+        overflow: hidden;
+      }
+      .stat {
+        padding: 19px 21px;
+      }
+      .stat + .stat {
+        border-left: 1px solid #e0e8ed;
+      }
+      .stat:first-child {
+        background: #0d7169;
+        color: white;
+      }
+      .stat:first-child p,
+      .stat:first-child .sub {
+        color: #daf5ee;
+      }
+      .stat b {
+        font-size: clamp(24px, 2.4vw, 38px);
+        display: block;
+        letter-spacing: -1px;
+      }
+      .stat p {
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .sub {
+        font-size: 12px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.34fr 1fr;
+        gap: 18px;
+      }
+      .bar {
+        display: grid;
+        grid-template-columns: 130px 1fr 76px;
+        gap: 9px;
+        font-size: 13px;
+        align-items: center;
+        margin: 18px 0;
+      }
+      .bar b {
+        text-align: right;
+      }
+      .track {
+        background: #edf2f5;
+        border-radius: 3px;
+        overflow: hidden;
+        height: 12px;
+      }
+      .track i {
+        display: block;
+        height: 100%;
+        background: #087f74;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 490px;
+        margin-top: 10px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        white-space: nowrap;
+        font-size: 14px;
+      }
+      th,
+      td {
+        padding: 11px 14px;
+        text-align: right;
+        border-bottom: 1px solid #e6edf1;
+      }
+      th {
+        font-size: 12px;
+        background: #f1f5f7;
+        color: #475d70;
+        position: sticky;
+        top: 0;
+      }
+      th:first-child,
+      td:first-child {
+        text-align: left;
+      }
+      td:first-child {
+        font-weight: 600;
+      }
+      tbody tr:hover {
+        background: #f6fbfa;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        margin: 7px auto 0;
+      }
+      svg text {
+        font: 13px Arial;
+        fill: #4b6376;
+      }
+      .key {
+        color: #087f74;
+        font-weight: 600;
+      }
+      .note {
+        border-left: 3px solid #07847a;
+        padding: 11px 17px;
+        background: #e1f2ef;
+        color: #244c50;
+        margin: 0 0 18px;
+      }
+      .fine {
+        font-size: 12px;
+        color: #546b7d;
+      }
+      a {
+        color: #006d63;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #e99740;
+        outline-offset: 1px;
+      }
+      @media (max-width: 1000px) {
+        aside {
+          position: static;
+          width: 100%;
+          padding: 13px 15px 4px;
+          display: block;
+        }
+        header {
+          font-size: 19px;
+        }
+        header small,
+        footer,
+        nav span {
+          display: none;
+        }
+        nav {
+          display: flex;
+          overflow-x: auto;
+          margin: 6px 0;
+        }
+        nav button {
+          white-space: nowrap;
+          width: auto;
+          padding: 9px 11px;
+        }
+        main {
+          margin: 0;
+          padding: 22px;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        .stats {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 590px) {
+        main {
+          padding: 17px 12px;
+        }
+        .stats {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .stat {
+          padding: 13px;
+        }
+        .stat p {
+          font-size: 12px;
+        }
+        .bar {
+          grid-template-columns: 105px 1fr 60px;
+          font-size: 12px;
+          gap: 5px;
+        }
+        section {
+          padding: 16px 13px;
+        }
+        label {
+          flex-wrap: wrap;
+        }
+        .top {
+          margin-bottom: 12px;
+        }
+        .cap {
+          font-size: 10px;
+        }
+        svg text {
+          font-size: 17px;
+        }
+        select,
+        button {
+          padding: 8px 9px;
+        }
+      }
+      @media print {
+        aside,
+        .tools {
+          display: none;
+        }
+        main {
+          margin: 0;
+          padding: 5px;
+        }
+        .scroll {
+          overflow: visible;
+          max-height: none;
+        }
+        * {
+          print-color-adjust: exact;
+        }
+        section {
+          break-inside: avoid;
+        }
+        tr {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <header>AtliQ <b>Mart</b><small>Supply chain intelligence</small></header>
+      <nav aria-label="Report pages"></nav>
+      <footer>Gujarat, India<br />Mar – Aug 2022</footer>
+    </aside>
+    <main>
+      <div class="top">
+        <div>
+          <div class="cap" id="eyebrow"></div>
+          <h1 id="title"></h1>
+          <p id="about"></p>
+        </div>
+        <div class="tools">
+          <button id="reset">Reset</button
+          ><button id="export">Export CSV ↓</button>
+        </div>
+      </div>
+      <div class="controls"></div>
+      <div id="view" aria-live="polite"></div>
+      <p class="fine">
+        Historical case study · Codebasics Resume Project Challenge 2 ·
+        <a href="https://github.com/Rishabharya810/FMCG-Supply-Chain-Dashboard"
+          >Original dashboard by Rishab Arya</a
+        >
+      </p>
+    </main>
+    <script>
+      const D = __AGGREGATE_TABLES__;
+      const $ = (s) => document.querySelector(s),
+        N = (v) => Math.round(v).toLocaleString("en-US"),
+        P = (v) => (100 * v).toFixed(2) + "%",
+        pts = (v) => (v > 0 ? "+" : "") + (v * 100).toFixed(2) + " pts",
+        mon = (m) =>
+          ["Mar", "Apr", "May", "Jun", "Jul", "Aug"][Number(m.slice(-2)) - 3];
+      const pages = [
+        [
+          "Overview",
+          "Delivery performance",
+          "How often did every line arrive on time and in full?",
+        ],
+        [
+          "Customers",
+          "Customer performance",
+          "Compare chains against the targets for their order mix.",
+        ],
+        [
+          "Trends",
+          "Service trends",
+          "Follow monthly service levels and inspect daily changes.",
+        ],
+        [
+          "Products",
+          "Product shortages",
+          "Which products account for the most missing units?",
+        ],
+        [
+          "Failures",
+          "Order failures",
+          "Separate delays from incomplete shipments.",
+        ],
+        [
+          "Risk",
+          "Late delivery risk",
+          "August 2022 backtest across all cities and 5,100 orders.",
+        ],
+        [
+          "What if",
+          "Recovery scenarios",
+          "Explore independent changes in timing and supply.",
+        ],
+        [
+          "Allocation",
+          "Inventory allocation",
+          "Compare two ways to use extra units across the full six months.",
+        ],
+        [
+          "Guide",
+          "Reading the dashboard",
+          "Definitions, assumptions and scope.",
+        ],
+      ];
+      const defaults = {
+        city: "All cities",
+        month: "All months",
+        cat: "All categories",
+        slots: "20",
+        late: 20,
+        short: 30,
+        budget: 20,
+        metric: "OTIF",
+        sort: "Target shortfall",
+      };
+      let state = { ...defaults },
+        page = 0,
+        csv = [];
+      function select(k, label, items) {
+        return (
+          "<label>" +
+          label +
+          '<select id="' +
+          k +
+          '">' +
+          items
+            .map(
+              (i) =>
+                "<option " +
+                (i == state[k] ? "selected" : "") +
+                ">" +
+                i +
+                "</option>",
+            )
+            .join("") +
+          "</select></label>"
+        );
+      }
+      function range(k, label) {
+        return (
+          "<label>" +
+          label +
+          '<input type="range" id="' +
+          k +
+          '" value="' +
+          state[k] +
+          '" min="0" step="10" max="100"><output>' +
+          state[k] +
+          "%</output></label>"
+        );
+      }
+      function controls() {
+        let h = "";
+        if (page < 5 || page === 6)
+          h += select("city", "City", [
+            "All cities",
+            "Ahmedabad",
+            "Surat",
+            "Vadodara",
+          ]);
+        if ([0, 1, 3, 4, 6].includes(page))
+          h += select("month", "Period", [
+            "All months",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+          ]);
+        if (page === 1)
+          h += select("sort", "Sort by", [
+            "Target shortfall",
+            "Orders",
+            "Lowest OTIF",
+          ]);
+        if (page === 2)
+          h += select("metric", "Measure", ["OTIF", "On time", "In full"]);
+        if (page === 3)
+          h += select("cat", "Category", [
+            "All categories",
+            "Beverages",
+            "Dairy",
+            "Food",
+          ]);
+        if (page === 5)
+          h += select(
+            "slots",
+            "Reviews per day",
+            D.capacity.map((x) => x.daily_slots),
+          );
+        if (page === 6)
+          h +=
+            range("late", "Timing fixed") + range("short", "Shortages fixed");
+        if (page === 7) h += range("budget", "Share of missing units");
+        $(".controls").innerHTML = h;
+        $(".controls").oninput = (e) => {
+          let a = e.target;
+          state[a.id] = a.value;
+          if (a.type === "range") a.nextSibling.textContent = a.value + "%";
+          render();
+        };
+      }
+      function sum(a, k) {
+        return a.reduce((v, d) => v + d[k], 0);
+      }
+      function groups(a, key, calc) {
+        let g = new Map();
+        for (let d of a) {
+          let k = d[key];
+          if (!g.has(k)) g.set(k, []);
+          g.get(k).push(d);
+        }
+        return [...g].map(([name, rows]) => ({ name, ...calc(rows) }));
+      }
+      function agg(a) {
+        let n = sum(a, "orders"),
+          p = sum(a, "passed"),
+          l = sum(a, "late"),
+          s = sum(a, "short"),
+          b = sum(a, "both"),
+          t = sum(a, "plan"),
+          x = state.late / 100,
+          y = state.short / 100,
+          extra = l * x + s * y + b * x * y;
+        return {
+          n,
+          p,
+          l,
+          s,
+          b,
+          t,
+          extra,
+          sim: (p + extra) / n,
+          otif: p / n,
+          ot: (p + s) / n,
+          fill: (p + l) / n,
+          target: t / n,
+          gap: t - p,
+        };
+      }
+      function units(a) {
+        let n = sum(a, "lines"),
+          f = sum(a, "filled"),
+          q = sum(a, "qty"),
+          u = sum(a, "missing");
+        return { n, f, q, u, lifr: f / n, vofr: 1 - u / q };
+      }
+      const stats = (...rows) =>
+        '<section class="stats">' +
+        rows
+          .map(
+            ([label, v, help]) =>
+              '<div class="stat"><p>' +
+              label +
+              "</p><b>" +
+              v +
+              '</b><div class="sub">' +
+              help +
+              "</div></div>",
+          )
+          .join("") +
+        "</section>";
+      const panel = (head, caption, content) =>
+          "<section><h2>" +
+          head +
+          "</h2><p>" +
+          caption +
+          "</p>" +
+          content +
+          "</section>",
+        grid = (a, b) => '<div class="grid">' + a + b + "</div>",
+        note = (t) => '<p class="note">' + t + "</p>";
+      function bars(a, fmt = N, max = Math.max(1, ...a.map((x) => x[1]))) {
+        return a
+          .map(
+            ([k, v, color]) =>
+              '<div class="bar"><span>' +
+              k +
+              '</span><div class="track"><i style="width:' +
+              (100 * v) / max +
+              "%;background:" +
+              (color || "#087f74") +
+              '"></i></div><b>' +
+              fmt(v) +
+              "</b></div>",
+          )
+          .join("");
+      }
+      function table(keys, rows, save = true) {
+        if (save) csv = [keys, ...rows];
+        return (
+          '<div class="scroll"><table><thead><tr>' +
+          keys.map((k) => "<th>" + k + "</th>").join("") +
+          "</tr></thead><tbody>" +
+          rows
+            .map(
+              (r) =>
+                "<tr>" + r.map((v) => "<td>" + v + "</td>").join("") + "</tr>",
+            )
+            .join("") +
+          "</tbody></table></div>"
+        );
+      }
+      function graph(data, key, planned = true) {
+        let x = (i) => 55 + (i * 470) / Math.max(data.length - 1, 1),
+          y = (v) => 219 - 190 * v;
+        let h =
+          '<svg role="img" aria-label="Service rate over time, vertical scale 0 to 100 percent" viewBox="0 0 560 260">';
+        for (let v of [0, 0.25, 0.5, 0.75, 1])
+          h +=
+            '<text x="43" y="' +
+            (y(v) + 4) +
+            '" text-anchor="end">' +
+            v * 100 +
+            '%</text><path d="M55 ' +
+            y(v) +
+            ' H535" stroke="#e1e9ef"/>';
+        for (let k of planned ? ["target", key] : [key]) {
+          let c = k === "target" ? "#bf572a" : "#007f73";
+          h +=
+            '<polyline fill="none" stroke="' +
+            c +
+            '" stroke-width="' +
+            (data.length > 30 ? 1.8 : 3.5) +
+            '" points="' +
+            data.map((r, i) => x(i) + "," + y(r[k])).join(" ") +
+            '"/>';
+          data.forEach((r, i) => {
+            h +=
+              '<circle cx="' +
+              x(i) +
+              '" cy="' +
+              y(r[k]) +
+              '" r="' +
+              (data.length > 30 ? 2 : 5) +
+              '" fill="' +
+              c +
+              '"><title>' +
+              r.name +
+              " " +
+              P(r[k]) +
+              "</title></circle>";
+            if (k === key && (data.length < 10 || r.name.endsWith("-01")))
+              h +=
+                '<text x="' +
+                x(i) +
+                '" y="244" text-anchor="middle">' +
+                mon(r.name.slice(0, 7)) +
+                "</text>";
+          });
+        }
+        return h + "</svg>";
+      }
+      function render() {
+        csv = [];
+        let include = (r) =>
+          (state.city === "All cities" || r.city === state.city) &&
+          (page === 2 ||
+            state.month === "All months" ||
+            mon(r.month) === state.month);
+        let rows = D.accounts.filter(include),
+          prods = D.products.filter(
+            (r) =>
+              include(r) &&
+              (page !== 3 ||
+                state.cat === "All categories" ||
+                r.category === state.cat),
+          );
+        let a = agg(rows),
+          u = units(prods),
+          cities = groups(rows, "city", agg),
+          customers = groups(rows, "customer_name", agg).sort(
+            (a, b) => b.gap - a.gap,
+          );
+        let months = groups(rows, "month", agg).sort((a, b) =>
+            a.name.localeCompare(b.name),
+          ),
+          h = "";
+        const service = stats(
+          ["OTIF", P(a.otif), N(a.p) + " successful"],
+          ["Target", P(a.target), "Order weighted"],
+          ["Orders", N(a.n), N(u.n) + " lines"],
+          ["On time", P(a.ot), "All lines timely"],
+          ["In full", P(a.fill), "All lines complete"],
+        );
+        const events = [
+          ["Short only", a.s],
+          ["Late only", a.l, "#4162a1"],
+          ["Both failed", a.b, "#c46032"],
+          ["Passed", a.p, "#72909d"],
+        ];
+        const metrics = (r) => [
+          N(r.n),
+          P(r.ot),
+          P(r.fill),
+          P(r.otif),
+          P(r.target),
+          pts(r.otif - r.target),
+        ];
+        if (page === 0) {
+          h =
+            service +
+            grid(
+              panel(
+                months.length === 1 ? "Selected month" : "Monthly OTIF",
+                '<span class="key">Actual</span> &nbsp; <span style="color:#ad5029">Weighted target</span>',
+                graph(months, "otif"),
+              ),
+              panel(
+                "Order outcomes",
+                N(a.n - a.p) + " orders missed at least one requirement.",
+                bars(events) +
+                  "<p>Line fill <b>" +
+                  P(u.lifr) +
+                  "</b> &nbsp; Volume fill <b>" +
+                  P(u.vofr) +
+                  "</b></p>",
+              ),
+            ) +
+            panel(
+              "City comparison",
+              "Each order carries its location’s target.",
+              table(
+                [
+                  "City",
+                  "Orders",
+                  "On time",
+                  "In full",
+                  "OTIF",
+                  "Target",
+                  "Gap",
+                ],
+                cities.map((r) => [r.name, ...metrics(r)]),
+              ),
+            );
+        }
+        if (page === 1) {
+          if (state.sort === "Orders") customers.sort((a, b) => b.n - a.n);
+          if (state.sort === "Lowest OTIF")
+            customers.sort((a, b) => a.otif - b.otif);
+          h =
+            service +
+            panel(
+              "Chain performance",
+              "Shortfall estimates how many additional orders would meet the weighted plan.",
+              table(
+                [
+                  "Chain",
+                  "Orders",
+                  "On time",
+                  "In full",
+                  "OTIF",
+                  "Target",
+                  "Gap",
+                  "Shortfall",
+                ],
+                customers.map((r) => [r.name, ...metrics(r), r.gap.toFixed(1)]),
+              ),
+            );
+        }
+        if (page === 2) {
+          let day = groups(
+              D.daily.filter(include),
+              "order_placement_date",
+              agg,
+            ).sort((a, b) => a.name.localeCompare(b.name)),
+            k = { OTIF: "otif", "On time": "ot", "In full": "fill" }[
+              state.metric
+            ];
+          h =
+            grid(
+              panel(
+                "Daily " + state.metric.toLowerCase(),
+                "Hover over a point for the date and rate.",
+                graph(day, k, false),
+              ),
+              panel(
+                "Monthly " + state.metric.toLowerCase(),
+                "Orders placed through 30 August.",
+                bars(
+                  months.map((r) => [mon(r.name), r[k]]),
+                  P,
+                  1,
+                ),
+              ),
+            ) +
+            panel(
+              "Monthly detail",
+              "Based on order placement dates.",
+              table(
+                [
+                  "Month",
+                  "Orders",
+                  "On time",
+                  "In full",
+                  "OTIF",
+                  "Target",
+                  "Gap",
+                ],
+                months.map((r) => [mon(r.name), ...metrics(r)]),
+              ),
+            );
+        }
+        if (page === 3) {
+          let sk = groups(prods, "product_name", units).sort(
+            (a, b) => b.u - a.u,
+          );
+          h =
+            stats(
+              ["Units short", N(u.u), "Across " + sk.length + " products"],
+              ["Line fill", P(u.lifr), N(u.n) + " lines"],
+              ["Volume fill", P(u.vofr), N(u.q) + " units ordered"],
+            ) +
+            panel(
+              "Products by missing units",
+              "Inspect availability and picking records before changing stock levels.",
+              table(
+                [
+                  "Product",
+                  "Lines",
+                  "Units ordered",
+                  "Missing units",
+                  "Share of gap",
+                  "Line fill",
+                  "Volume fill",
+                ],
+                sk.map((r) => [
+                  r.name,
+                  N(r.n),
+                  N(r.q),
+                  N(r.u),
+                  P(r.u / u.u),
+                  P(r.lifr),
+                  P(r.vofr),
+                ]),
+              ),
+            );
+        }
+        if (page === 4)
+          h =
+            grid(
+              panel("Outcomes", "Each order appears once.", bars(events)),
+              panel(
+                "Where to investigate",
+                "Orders with both failures need both fixes.",
+                bars(
+                  [
+                    ["Any delay", a.l + a.b],
+                    ["Any shortage", a.s + a.b],
+                  ],
+                  N,
+                  a.n,
+                ) +
+                  note(
+                    "Compare dispatch scans with promised dates. For shortages, reconcile the pick list with stock on hand.",
+                  ),
+              ),
+            ) +
+            panel(
+              "Failures by customer",
+              "Largest expected shortfalls first.",
+              table(
+                [
+                  "Chain",
+                  "Passed",
+                  "Short only",
+                  "Late only",
+                  "Both failed",
+                  "Orders",
+                ],
+                customers.map((r) => [
+                  r.name,
+                  ...[r.p, r.s, r.l, r.b, r.n].map(N),
+                ]),
+              ),
+            );
+        if (page === 5) {
+          let r = D.capacity.find((r) => r.daily_slots == state.slots),
+            k = r.boost_hits - r.baseline_hits;
+          h =
+            stats(
+              ["Boosting hits", N(r.boost_hits), N(r.reviewed) + " reviews"],
+              ["Precision", P(r.boost_precision), "Share of flags correct"],
+              ["Recall", P(r.boost_recall), "Of 2,097 late orders"],
+              ["Gain vs history", (k > 0 ? "+" : "") + k, "Additional hits"],
+            ) +
+            grid(
+              panel(
+                "Late orders identified",
+                "Same daily review limit for every method.",
+                bars(
+                  [
+                    ["Boosting", r.boost_hits],
+                    ["Logistic", r.model_hits, "#4162a1"],
+                    ["History", r.baseline_hits, "#bf572a"],
+                  ],
+                  N,
+                  r.reviewed,
+                ),
+              ),
+              panel(
+                "How to read the result",
+                "Each model uses information available at booking.",
+                note(
+                  "The model ranks orders within each day. A review might help the team intervene, but the data cannot establish how many delays it would prevent.",
+                ),
+              ),
+            ) +
+            panel(
+              "Review capacity in August",
+              "The available order count caps reviews on quieter days.",
+              table(
+                [
+                  "Daily limit",
+                  "Reviewed",
+                  "History",
+                  "Logistic",
+                  "Boosting",
+                  "Precision",
+                  "Recall",
+                ],
+                D.capacity.map((t) => [
+                  t.daily_slots,
+                  N(t.reviewed),
+                  t.baseline_hits,
+                  t.model_hits,
+                  t.boost_hits,
+                  P(t.boost_precision),
+                  P(t.boost_recall),
+                ]),
+              ),
+            ) +
+            panel(
+              "Monthly backtests",
+              "Higher AUC means better ranking. Lower Brier scores mean smaller probability errors.",
+              table(
+                ["Month", "Method", "Orders", "AUC", "Brier", "Hits at 20/day"],
+                D.backtest.map((t) => [
+                  ["Jun", "Jul", "Aug"][t.month - 6],
+                  t.method,
+                  t.orders,
+                  t.auc.toFixed(3),
+                  t.brier.toFixed(3),
+                  t.hits20,
+                ]),
+                false,
+              ),
+            );
+        }
+        if (page === 6)
+          h =
+            stats(
+              ["Simulated OTIF", P(a.sim), "Scenario only"],
+              ["Actual OTIF", P(a.otif), "Observed"],
+              ["Change", pts(a.sim - a.otif), "Percentage points"],
+              ["Extra passes", a.extra.toFixed(1), "Expected orders"],
+            ) +
+            panel(
+              "Recovery potential",
+              "The two fixes act independently on orders with both issues.",
+              bars(
+                [
+                  ["Actual", a.otif, "#4162a1"],
+                  ["Scenario", a.sim],
+                  ["Target", a.target, "#bf572a"],
+                ],
+                P,
+                1,
+              ),
+            ) +
+            panel(
+              "Expected effect by chain",
+              "Adjust the two recovery rates above to test assumptions.",
+              table(
+                ["Chain", "Actual", "Simulated", "Target", "Extra passes"],
+                customers.map((r) => [
+                  r.name,
+                  P(r.otif),
+                  P(r.sim),
+                  P(r.target),
+                  r.extra.toFixed(1),
+                ]),
+              ),
+            );
+        if (page === 7) {
+          let a = D.allocation_total.find((r) => r.budget_pct == state.budget);
+          h =
+            stats(
+              ["Extra units", N(a.units), "Total across products"],
+              ["Smallest first", N(a.smallest_gap), "Recovered lines"],
+              ["Oldest first", N(a.oldest_first), "Recovered lines"],
+              [
+                "Difference",
+                N(a.smallest_gap - a.oldest_first),
+                "Additional lines",
+              ],
+            ) +
+            note(
+              "This simulation pools extra units by product over six months. Filling small gaps can disadvantage large orders. Check stock arrival dates and customer commitments before acting.",
+            ) +
+            panel(
+              "Allocation by product",
+              "Budget equals the selected share of each product’s missing units, rounded down.",
+              table(
+                [
+                  "Product",
+                  "Extra units",
+                  "Smallest first",
+                  "Oldest first",
+                  "Difference",
+                ],
+                D.allocation
+                  .filter((r) => r.budget_pct == state.budget)
+                  .sort((a, b) => b.units - a.units)
+                  .map((r) => [
+                    r.product,
+                    N(r.units),
+                    r.smallest_gap,
+                    r.oldest_first,
+                    r.smallest_gap - r.oldest_first,
+                  ]),
+              ),
+            );
+        }
+        if (page === 8)
+          h = [
+            [
+              "Coverage",
+              "The sample contains 31,729 orders across 35 locations in three cities from 1 March to 30 August 2022. A few deliveries occurred in September.",
+            ],
+            [
+              "Order measures",
+              "On time means every line arrived by the agreed date. In full means every line arrived in the requested quantity. OTIF requires both conditions. The web target weights each location by orders.",
+            ],
+            [
+              "Line measures",
+              "Line fill divides complete lines by all lines. Volume fill divides total units delivered by total units requested.",
+            ],
+            [
+              "Filters and exports",
+              "City and month carry over where visible. Trends covers all months. Risk uses all August orders. Allocation uses all six months. Reset restores the defaults. Export CSV saves the first table on the current page.",
+            ],
+            [
+              "Model scope",
+              "Each monthly test uses only older orders, with a seven-day gap. Customer history, logistic regression and gradient boosting rank orders independently. The backtest uses observed outcomes for evaluation only.",
+            ],
+          ]
+            .map(([k, v]) => panel(k, v, ""))
+            .join("");
+        $("#view").innerHTML = h;
+        $("#export").hidden = !csv.length;
+        $("#reset").hidden = page === 8;
+      }
+      function go(i) {
+        page = i;
+        document
+          .querySelectorAll("nav button")
+          .forEach((e, j) => e.setAttribute("aria-current", i === j));
+        $("#eyebrow").textContent =
+          "Supply chain  /  " + pages[i][0] + "  /  2022";
+        $("#title").textContent = pages[i][1];
+        $("#about").textContent = pages[i][2];
+        controls();
+        render();
+        window.scrollTo(0, 0);
+      }
+      pages.forEach(([title], i) => {
+        let b = document.createElement("button");
+        b.innerHTML = "<span>0" + (i + 1) + "</span>" + title;
+        b.onclick = () => go(i);
+        $("nav").append(b);
+      });
+      $("#reset").onclick = () => {
+        state = { ...defaults };
+        go(page);
+      };
+      $("#export").onclick = () => {
+        let a = document.createElement("a");
+        a.download = pages[page][0] + ".csv";
+        a.href = URL.createObjectURL(
+          new Blob(
+            [
+              csv
+                .map((r) =>
+                  r
+                    .map((v) => '"' + String(v).replaceAll('"', '""') + '"')
+                    .join(","),
+                )
+                .join("\r\n"),
+            ],
+            { type: "text/csv;charset=utf-8" },
+          ),
+        );
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      };
+      go(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+[
+  {
+    "Name":"Total Orders",
+    "Expression":"COUNTROWS(fact_orders_aggregate)"
+  },
+  {
+    "Name":"Total Order Lines",
+    "Expression":"COUNTROWS(fact_order_lines)"
+  },
+  {
+    "Name":"On Time %",
+    "Expression":"DIVIDE(SUM(fact_orders_aggregate[on_time]), [Total Orders])"
+  },
+  {
+    "Name":"In Full %",
+    "Expression":"DIVIDE(SUM(fact_orders_aggregate[in_full]), [Total Orders])"
+  },
+  {
+    "Name":"OTIF %",
+    "Expression":"DIVIDE(SUM(fact_orders_aggregate[otif]), [Total Orders])"
+  },
+  {
+    "Name":"Line Fill Rate %",
+    "Expression":"DIVIDE(SUM(fact_order_lines[in_full]), [Total Order Lines])"
+  },
+  {
+    "Name":"Volume Fill Rate %",
+    "Expression":"DIVIDE(SUM(fact_order_lines[delivery_qty]), SUM(fact_order_lines[order_qty]))"
+  },
+  {
+    "Name":"On Time Target %",
+    "Expression":"DIVIDE(AVERAGE(dim_targets_orders[ontime_target]), 100)"
+  },
+  {
+    "Name":"In Full Target %",
+    "Expression":"DIVIDE(AVERAGE(dim_targets_orders[infull_target]), 100)"
+  },
+  {
+    "Name":"OTIF Target %",
+    "Expression":"DIVIDE(AVERAGE(dim_targets_orders[otif_target]), 100)"
+  },
+  {
+    "Name":"OT Gap",
+    "Expression":"([On Time %] - [On Time Target %]) * 100"
+  },
+  {
+    "Name":"IF Gap",
+    "Expression":"([In Full %] - [In Full Target %]) * 100"
+  },
+  {
+    "Name":"OTIF Gap",
+    "Expression":"([OTIF %] - [OTIF Target %]) * 100"
+  },
+  {
+    "Name":"OT Gap Color",
+    "Expression":"\nVAR GapPoints = [OT Gap]\nRETURN\nSWITCH (\n    TRUE (),\n    GapPoints >= 0, \"#63BE7B\",\n    GapPoints >= -10, \"#FFEB84\",\n    GapPoints >= -25, \"#FDAE61\",\n    \"#F8696B\"\n)"
+  },
+  {
+    "Name":"IF Gap Color",
+    "Expression":"\nVAR GapPoints = [IF Gap]\nRETURN\nSWITCH (\n    TRUE (),\n    GapPoints >= 0, \"#63BE7B\",\n    GapPoints >= -10, \"#FFEB84\",\n    GapPoints >= -25, \"#FDAE61\",\n    \"#F8696B\"\n)"
+  },
+  {
+    "Name":"OTIF Gap Color",
+    "Expression":"\nVAR GapPoints = [OTIF Gap]\nRETURN\nSWITCH (\n    TRUE (),\n    GapPoints >= 0, \"#63BE7B\",\n    GapPoints >= -10, \"#FFEB84\",\n    GapPoints >= -25, \"#FDAE61\",\n    \"#F8696B\"\n)"
+  },
+  {
+    "Name":"Selected Metric Value",
+    "Expression":"\nSWITCH (\n    SELECTEDVALUE ( Metrics[Metric] ),\n    \"OT %\", [On Time %],\n    \"IF %\", [In Full %],\n    \"OTIF %\", [OTIF %],\n    \"LIFR %\", [Line Fill Rate %],\n    \"VOFR %\", [Volume Fill Rate %],\n    BLANK ()\n)"
+  },
+  {
+    "Name":"Selected Metric Target",
+    "Expression":"\nSWITCH (\n    SELECTEDVALUE ( Metrics[Metric] ),\n    \"OT %\", [On Time Target %],\n    \"IF %\", [In Full Target %],\n    \"OTIF %\", [OTIF Target %],\n    BLANK ()\n)"
+  },
+  {
+    "Name":"Chart Title",
+    "Expression":"VAR MetricName = SELECTEDVALUE ( Metrics[Metric] ) VAR DrillLevel = SWITCH ( TRUE (), ISFILTERED ( dim_date[date] ), \"Daily\", ISFILTERED ( dim_date[week_no] ), \"Weekly\", ISFILTERED ( dim_date[mmm_yy] ), \"Monthly\", \"\" ) RETURN IF ( NOT HASONEVALUE ( Metrics[Metric] ), \"Select a Metric\", IF ( DrillLevel = \"\", MetricName & \" vs Target\", MetricName & \" vs Target \u2014 \" & DrillLevel ) )"
+  }
+]

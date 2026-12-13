@@ -1,0 +1,149 @@
+Total Orders = COUNTROWS(fact_orders_aggregate)
+
+Total Order Lines = COUNTROWS(fact_order_lines)
+
+On Time % = DIVIDE(SUM(fact_orders_aggregate[on_time]), [Total Orders])
+
+In Full % = DIVIDE(SUM(fact_orders_aggregate[in_full]), [Total Orders])
+
+OTIF % = DIVIDE(SUM(fact_orders_aggregate[otif]), [Total Orders])
+
+Line Fill Rate % = DIVIDE(SUM(fact_order_lines[in_full]), [Total Order Lines])
+
+Volume Fill Rate % = DIVIDE(SUM(fact_order_lines[delivery_qty]), SUM(fact_order_lines[order_qty]))
+
+On Time Target % = DIVIDE(AVERAGE(dim_targets_orders[ontime_target]), 100)
+
+In Full Target % = DIVIDE(AVERAGE(dim_targets_orders[infull_target]), 100)
+
+OTIF Target % = DIVIDE(AVERAGE(dim_targets_orders[otif_target]), 100)
+
+OT Gap = ([On Time %] - [On Time Target %]) * 100
+
+IF Gap = ([In Full %] - [In Full Target %]) * 100
+
+OTIF Gap = ([OTIF %] - [OTIF Target %]) * 100
+
+OT Gap Color = VAR GapPoints = [OT Gap]
+RETURN
+SWITCH (
+    TRUE (),
+    GapPoints >= 0, "#63BE7B",
+    GapPoints >= -10, "#FFEB84",
+    GapPoints >= -25, "#FDAE61",
+    "#F8696B"
+)
+
+IF Gap Color = VAR GapPoints = [IF Gap]
+RETURN
+SWITCH (
+    TRUE (),
+    GapPoints >= 0, "#63BE7B",
+    GapPoints >= -10, "#FFEB84",
+    GapPoints >= -25, "#FDAE61",
+    "#F8696B"
+)
+
+OTIF Gap Color = VAR GapPoints = [OTIF Gap]
+RETURN
+SWITCH (
+    TRUE (),
+    GapPoints >= 0, "#63BE7B",
+    GapPoints >= -10, "#FFEB84",
+    GapPoints >= -25, "#FDAE61",
+    "#F8696B"
+)
+
+Selected Metric Value = SWITCH (
+    SELECTEDVALUE ( Metrics[Metric] ),
+    "OT %", [On Time %],
+    "IF %", [In Full %],
+    "OTIF %", [OTIF %],
+    "LIFR %", [Line Fill Rate %],
+    "VOFR %", [Volume Fill Rate %],
+    BLANK ()
+)
+
+Selected Metric Target = SWITCH (
+    SELECTEDVALUE ( Metrics[Metric] ),
+    "OT %", [On Time Target %],
+    "IF %", [In Full Target %],
+    "OTIF %", [OTIF Target %],
+    BLANK ()
+)
+
+Chart Title = VAR MetricName = SELECTEDVALUE ( Metrics[Metric] ) VAR DrillLevel = SWITCH ( TRUE (), ISFILTERED ( dim_date[date] ), "Daily", ISFILTERED ( dim_date[week_no] ), "Weekly", ISFILTERED ( dim_date[mmm_yy] ), "Monthly", "" ) RETURN IF ( NOT HASONEVALUE ( Metrics[Metric] ), "Select a Metric", IF ( DrillLevel = "", MetricName & " vs Target", MetricName & " vs Target — " & DrillLevel ) )
+
+Late only = COALESCE(CALCULATE([Total Orders], fact_orders_aggregate[on_time] = 0 && fact_orders_aggregate[in_full] = 1), 0)
+
+Short only = COALESCE(CALCULATE([Total Orders], fact_orders_aggregate[on_time] = 1 && fact_orders_aggregate[in_full] = 0), 0)
+
+Both failed = COALESCE(CALCULATE([Total Orders], fact_orders_aggregate[on_time] = 0 && fact_orders_aggregate[in_full] = 0), 0)
+
+Passed = COALESCE(CALCULATE([Total Orders], fact_orders_aggregate[otif] = 1), 0)
+
+Weighted target = DIVIDE(SUMX(fact_orders_aggregate, LOOKUPVALUE(dim_targets_orders[otif_target], dim_targets_orders[customer_id], fact_orders_aggregate[customer_id])), 100 * [Total Orders])
+
+Orders below plan = [Total Orders] * [Weighted target] - [Passed]
+
+Units short = SUM(fact_order_lines[order_qty]) - SUM(fact_order_lines[delivery_qty])
+
+Late fix = DIVIDE(SELECTEDVALUE(Timing[Recovery],20),100)
+
+Short fix = DIVIDE(SELECTEDVALUE(Supply[Recovery],30),100)
+
+Extra passes = [Late only]*[Late fix]+[Short only]*[Short fix]+[Both failed]*[Late fix]*[Short fix]
+
+Scenario OTIF = DIVIDE([Passed]+[Extra passes],[Total Orders])
+
+Change in points = 100*([Scenario OTIF]-[OTIF %])
+
+Daily slots = SELECTEDVALUE(Capacity[Slots],20)
+
+Reviewed = VAR N = [Daily slots] RETURN CALCULATE(COUNTROWS(risk_queue), KEEPFILTERS(risk_queue[risk_rank] <= N))
+
+Late found = VAR N = [Daily slots] RETURN CALCULATE(SUM(risk_queue[late]), KEEPFILTERS(risk_queue[risk_rank] <= N))
+
+Baseline hits = VAR N = [Daily slots] RETURN CALCULATE(SUM(risk_queue[late]), KEEPFILTERS(risk_queue[baseline_rank] <= N))
+
+Model precision = DIVIDE([Late found],[Reviewed])
+
+Rule precision = DIVIDE([Baseline hits],[Reviewed])
+
+Extra flags = [Late found]-[Baseline hits]
+
+Recall = DIVIDE([Late found],SUM(risk_queue[late]))
+
+In queue = IF(MIN(risk_queue[risk_rank]) <= [Daily slots],1,0)
+
+Boost hits = VAR N = [Daily slots] RETURN CALCULATE(SUM(risk_queue[late]), KEEPFILTERS(risk_queue[boost_rank] <= N))
+
+Boost precision = DIVIDE([Boost hits],[Reviewed])
+
+Boost recall = DIVIDE([Boost hits],SUM(risk_queue[late]))
+
+Gain vs history = [Boost hits]-[Baseline hits]
+
+Lines short = [Total Order Lines] - SUM(fact_order_lines[in_full])
+
+Units ordered = SUM(fact_order_lines[order_qty])
+
+Units delivered = SUM(fact_order_lines[delivery_qty])
+
+Late lines = [Total Order Lines] - SUM(fact_order_lines[on_time])
+
+Mean days late = AVERAGEX(FILTER(fact_order_lines,fact_order_lines[on_time]=0), DATEDIFF(fact_order_lines[agreed_delivery_date],fact_order_lines[actual_delivery_date],DAY))
+
+Target gap (pts) = 100*([OTIF %]-[Weighted target])
+
+Weekly OTIF = CALCULATE([OTIF %],DATESINPERIOD(dim_date[date],MAX(dim_date[date]),-7,DAY))
+
+SKU shortage share = DIVIDE([Units short],CALCULATE([Units short],ALLSELECTED(dim_products[product_name])))
+
+Line budget = CALCULATE(SUM(Allocation[units]), Allocation[budget_pct]=SELECTEDVALUE(Allocation[budget_pct],20))
+
+Smallest first = CALCULATE(SUM(Allocation[smallest_gap]), Allocation[budget_pct]=SELECTEDVALUE(Allocation[budget_pct],20))
+
+Oldest first = CALCULATE(SUM(Allocation[oldest_first]), Allocation[budget_pct]=SELECTEDVALUE(Allocation[budget_pct],20))
+
+Line advantage = [Smallest first]-[Oldest first]

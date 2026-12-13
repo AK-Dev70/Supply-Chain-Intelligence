@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+.env
+*.env
+*.log
+*.pbix
+*.pbit
+*.abf
+*.tmp
+*.zip
+.DS_Store
+.vscode/
+Thumbs.db
+**/.pbi/
+_public/
+# Regenerate these locally from the six licensed inputs.
+data/*.csv
+mysql/setup.sql
+PowerBI/AtliQ.SemanticModel/model.bim
+results/queue.csv
+results/challenger_scores.csv

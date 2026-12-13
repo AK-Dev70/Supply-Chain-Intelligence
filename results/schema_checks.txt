@@ -1,0 +1,16 @@
+132 project and report files tested; 0 JSON schema errors. []
+dim_customers 35
+dim_products 18
+dim_date 183
+dim_targets_orders 35
+fact_orders_aggregate 31729
+fact_order_lines 57096
+risk_queue 5100
+Allocation 198
+Metrics 5
+Measures table 1
+Timing 11
+Supply 11
+Capacity 7
+Every visual field with an explicit table reference exists. All model snapshots decoded.
+Validation covers PBIR, PBIP, definition.pbism and data integrity. DAX and M were not executed in Power BI Desktop.

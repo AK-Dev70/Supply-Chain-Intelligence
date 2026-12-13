@@ -1,0 +1,18 @@
+// Paste the complete query into DAX Query View after refreshing the project.
+// Expected 31729, 57096, 0.290208, 0.651020, 0.438085, 1749, 1493, 409, 428, 451, 1761, 8167, 3903.
+EVALUATE
+ROW (
+    "Orders", [Total Orders],
+    "Lines", [Total Order Lines],
+    "OTIF rate", [OTIF %],
+    "Order weighted", [Weighted target],
+    "Scenario", CALCULATE([Scenario OTIF], Timing[Recovery]=20, Supply[Recovery]=30),
+    "ML100", CALCULATE([Late found], Capacity[Slots]=100),
+    "Rule100", CALCULATE([Baseline hits], Capacity[Slots]=100),
+    "ML20", CALCULATE([Late found], Capacity[Slots]=20),
+    "Rule20", CALCULATE([Baseline hits], Capacity[Slots]=20),
+    "Boost20", CALCULATE([Boost hits], Capacity[Slots]=20),
+    "Boost100", CALCULATE([Boost hits], Capacity[Slots]=100),
+    "Small20", CALCULATE([Smallest first], Allocation[budget_pct]=20),
+    "Old20", CALCULATE([Oldest first], Allocation[budget_pct]=20)
+)

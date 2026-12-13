@@ -1,0 +1,39 @@
+{
+  "name": "Service",
+  "dataColors": [
+    "#007F77",
+    "#DB683B",
+    "#4162A1",
+    "#A36291",
+    "#638B43",
+    "#C8981C"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#132B43",
+  "tableAccent": "#00796E",
+  "good": "#00796E",
+  "bad": "#B7432D",
+  "neutral": "#BD8713",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI",
+      "color": "#132B43",
+      "fontSize": 16
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "color": "#132B43",
+      "fontSize": 14
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#132B43",
+      "fontSize": 12
+    },
+    "callout": {
+      "fontFace": "Segoe UI",
+      "color": "#132B43",
+      "fontSize": 28
+    }
+  }
+}
